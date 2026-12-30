@@ -668,7 +668,7 @@ body.indiff .cursor{opacity:0!important}
   <div class="it clip" data-pin="1" style="left:33%;top:77%;width:14%;transform:rotate(1.5deg)"><i class="pinh"></i><h4>Launch films</h4><p>A product moment, cut like a trailer.</p></div>
   <div class="it clip" data-pin="1" style="left:86%;top:38%;width:12%;transform:rotate(-2deg)"><i class="pinh"></i><h4>Founder stories</h4><p>The person behind the company, on camera.</p></div>
   <div class="it photo vpin docit" data-mp="6" style="left:31%;top:15%;width:19%;transform:rotate(-1deg)"><i class="pinh"></i><img src="files/doc-pin.jpg" alt="Show my face documentary reel"><div class="cap"><b>Show my face</b><span>0:34</span></div></div>
-  <div class="it photo vpin ywit" data-mp="7" style="left:52%;top:17%;width:19%;transform:rotate(1.5deg)"><i class="pinh"></i><img src="files/yw-pin.jpg" alt="The year wall reel"><div class="cap"><b>The year wall</b><span>0:23</span></div></div>
+  <div class="it photo vpin ywit" data-mp="7" style="left:52%;top:17%;width:19%;transform:rotate(1.5deg)"><i class="pinh"></i><img src="files/yw-pin2.jpg" alt="The year wall reel"><div class="cap"><b>The year wall</b><span>0:23</span></div></div>
   <div class="it photo wide introit" data-mp="3" style="left:3%;top:60%;width:26%;transform:rotate(1.2deg)"><i class="pinh"></i><span class="mustw">Must watch intro</span><img src="website-intro-poster.jpg" alt="Intro film"><div class="cap"><b>The Intro</b><span>FOUNDER-LED CONTENT, EXPLAINED</span></div></div>
   
  </div>
@@ -886,8 +886,8 @@ var to=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 /* detective wall thread */
 var board=document.getElementById('board'),th=document.getElementById('thread');
 function thread(){if(S.vw<=900){th.innerHTML='';return}var br=board.getBoundingClientRect();var pins=[].slice.call(board.querySelectorAll('.pinh')).map(function(p){var r=p.getBoundingClientRect();return[r.left+r.width/2-br.left,r.top+r.height/2-br.top]});
- var order=[0,3,9,5,2,6,1,4,7,8];var d='',len=0;th.setAttribute('viewBox','0 0 '+br.width+' '+br.height);
- var out='';for(var i=0;i<order.length-1;i++){var a=pins[order[i]],b=pins[order[i+1]];if(!a||!b)continue;var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2+Math.min(60,Math.abs(a[0]-b[0])*.12+20);var l=Math.hypot(b[0]-a[0],b[1]-a[1])*1.15;out+='<path style="--len:'+Math.ceil(l)+';transition-delay:'+(i*.2)+'s" d="M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1]+'"/>'}
+ var order=[2,5,9,3,0,7,4,8,1,6];var d='',len=0;th.setAttribute('viewBox','0 0 '+br.width+' '+br.height);
+ var out='';for(var i=0;i<order.length-1;i++){var a=pins[order[i]],b=pins[order[i+1]];if(!a||!b)continue;var mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2+Math.min(26,Math.abs(a[0]-b[0])*.05+8);var l=Math.hypot(b[0]-a[0],b[1]-a[1])*1.15;out+='<path style="--len:'+Math.ceil(l)+';transition-delay:0s" d="M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1]+'"/>'}
  th.innerHTML=out}
 S.layouts.push(thread);
 /* mini preview */
@@ -961,4 +961,4 @@ html,body{background:#000!important}
 @media(max-width:900px){.bagrid{grid-template-columns:1fr!important}.bacard.vert{width:min(100%,420px)}
  .vpin .cap span{display:none}.vpin .cap b{font-size:14px}.it.docit{order:-3}.it.ywit{order:-2}.it.introit{order:0!important;grid-column:1/-1}.vpin img{aspect-ratio:4/5!important}}
 </style>
-</body></html>
+<style id="v7-css">.vpin.ywit img{aspect-ratio:3/4!important}.board svg.thread{z-index:1!important}.board .it{z-index:2}.board .it .pinh{z-index:5}</style></body></html>
